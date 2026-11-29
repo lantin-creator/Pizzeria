@@ -5,7 +5,9 @@
   "type": "module",
   "homepage": "https://lantin-creator.github.io/Pizzeria/",
   "scripts": {
-    "dev": "concurrently \"vite\" \"npm --prefix server run dev\"",
+    "dev": "vite",
+    "dev:server": "npm --prefix server run dev",
+    "dev:all": "concurrently -k -n front,api -c cyan,green \"npm run dev\" \"npm run dev:server\"",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
