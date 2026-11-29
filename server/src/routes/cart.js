@@ -30,8 +30,6 @@ router.post("/items", async (req, res) => {
   }
 
   try {
-    console.log("[CART] 1. Before INSERT");
-
     const added = await prisma.$executeRaw`
       insert into cart_items (user_id, variant_id, quantity)
       select ${req.userId}::uuid, v.id, ${quantity}::int
@@ -42,21 +40,16 @@ router.post("/items", async (req, res) => {
       do update set quantity = least(cart_items.quantity + excluded.quantity, 50)
     `;
 
-    console.log("[CART] 2. INSERT completed:", added);
-
     if (added === 0) {
       return res.status(404).json({ error: "VARIANT_NOT_FOUND" });
     }
-
-    console.log("[CART] 3. Before getCart");
-
+    
     const cart = await getCart(req.userId);
 
     console.log("[CART] 4. getCart completed");
 
     res.json(cart);
   } catch (error) {
-    console.error("[CART] FAILED:", error);
     res.status(500).json({ error: "CART_OPERATION_FAILED" });
   }
 });
